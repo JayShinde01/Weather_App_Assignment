@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App 🌤</title>
+
+    <link rel="shortcut icon" href="./weather.png" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+<div class="wrapper">
+
+    <header class="app-header">
+        <h1>Weather App 🌤</h1>
+        <p class="tagline">Live weather at your fingertips</p>
+    </header>
+
+    <!-- Tabs -->
+    <div class="tab-container">
+        <button class="tabs" userWeather>Your Location</button>
+        <button class="tabs" searchWeatherTab>Search City</button>
+    </div>
+
+    <!-- Favorites -->
+    <section class="favorites">
+        <h3>⭐ Favorite Cities</h3>
+        <ul class="favorite-list"></ul>
+    </section>
+
+    <main class="weather-container">
+
+        <!-- Location permission -->
+        <section class="sub-container location-container">
+            <img src="./assets/location.png" width="90" />
+            <h2>Enable Location</h2>
+            <p>We need your permission to fetch local weather</p>
+            <button class="btn" grantAccess>Allow Location</button>
+        </section>
+
+        <!-- Search form -->
+        <form class="form-container" searchWeatherForm>
+            <input type="text" placeholder="Enter city name..." searchInput />
+
+            <button type="submit" class="btn icon-btn">
+                <img src="./assets/search.png" width="18" />
+            </button>
+
+            <button type="button" class="btn icon-btn save-btn" saveCity>
+                ⭐
+            </button>
+        </form>
+
+        <!-- Loader -->
+        <section class="sub-container loading-container">
+            <img src="./assets/loading.gif" width="120" />
+            <p>Fetching Weather...</p>
+        </section>
+
+        <!-- Weather info -->
+        <section class="sub-container weather-info">
+            <div class="location-title">
+                <h2 cityName></h2>
+                <img countryIcon />
+            </div>
+
+            <p weatherDescr></p>
+            <img weatherIcon />
+            <h3 weatherTemp></h3>
+
+            <div class="cards-container">
+                <div class="card">
+                    <img src="./assets/wind.png" />
+                    <span>Wind</span>
+                    <strong windSpeed></strong>
+                </div>
+
+                <div class="card">
+                    <img src="./assets/humidity.png" />
+                    <span>Humidity</span>
+                    <strong humidity></strong>
+                </div>
+
+                <div class="card">
+                    <img src="./assets/cloud.png" />
+                    <span>Clouds</span>
+                    <strong Cloudiness></strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Forecast -->
+        <section class="forecast-container">
+            <h3>5-Day Forecast</h3>
+            <div class="forecast-cards"></div>
+        </section>
+
+        <!-- Error -->
+        <section class="error">
+            <p class="error-message">😕 Something went wrong</p>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
